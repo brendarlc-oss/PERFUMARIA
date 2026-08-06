@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfumaria - Vitrine Completa</title>
+    <style>
+        /* Estilos gerais e Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Rolagem suave ao clicar nos links internos */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #333;
+        }
+
+        /* Configuração das Seções para ocuparem a tela toda e terem fundos diferentes */
+        section {
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        /* =========================================
+           SEÇÃO FEMININA
+           ========================================= */
+        #feminino {
+            background-color: #240738; /* Fundo cor de vinho escuro/roxo */
+        }
+
+        #feminino h1 {
+            color: #e3caff; 
+        }
+
+        #feminino .categoria-topo {
+            color: #8144bbe1;
+            border-bottom: 1px solid #8144bbe1;
+        }
+
+        #feminino .card {
+            border-left: 8px solid #B57EDC; 
+            border-right: 8px solid #B57EDC;
+            border-bottom: 8px solid #B57EDC;
+        }
+
+        #feminino .card:hover {
+            box-shadow: 0 10px 20px rgba(181, 126, 220, 0.3);
+        }
+
+        #feminino .produto-nome { color: #2b0028ec; }
+        #feminino .produto-preco { color: #852d79c7; }
+        #feminino .btn-comprar { background-color: #ff00aaad; }
+        #feminino .btn-comprar:hover { background-color: #402188; }
+
+        /* =========================================
+           SEÇÃO MASCULINA
+           ========================================= */
+        #masculino {
+            background-color: #0b132b; /* Azul Marinho Escuro */
+        }
+
+        #masculino h1 {
+            color: #aed9e0; /* Azul Claro Pastel */
+        }
+
+        #masculino .categoria-topo {
+            color: #aed9e0;
+            border-bottom: 1px solid #aed9e0;
+        }
+
+        #masculino .card {
+            border-left: 8px solid #f0f0f0; /* Branco Fosco */
+            border-right: 8px solid #f0f0f0;
+            border-bottom: 8px solid #f0f0f0;
+        }
+
+        #masculino .card:hover {
+            box-shadow: 0 10px 20px rgba(174, 217, 224, 0.2); 
+        }
+
+        #masculino .produto-nome { color: #0b132b; }
+        #masculino .produto-preco { color: #1d3557; }
+        #masculino .btn-comprar { background-color: #096df8ce; }
+        #masculino .btn-comprar:hover { background-color: #457b9d; }
+
+        /* =========================================
+           ESTILOS COMPARTILHADOS
+           ========================================= */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .categoria-topo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            letter-spacing: 4px;
+            padding-bottom: 8px;
+        }
+
+        .categoria-topo svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor; 
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 10px 10px 25px 25px; 
+            padding: 20px;
+            border-top: none; 
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .produto-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover; 
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .produto-nome {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .produto-preco {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .produto-desc {
+            font-size: 1rem;
+            color: #4a4a4a;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .btn-comprar {
+            color: #ffffff;
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        /* Estilo da Seta de Navegação */
+        .seta-navegacao {
+            display: block;
+            text-align: center;
+            margin: 50px auto 20px auto;
+            font-size: 3rem;
+            color: #e3caff;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+            width: fit-content;
+        }
+
+        .seta-navegacao:hover {
+            transform: translateY(10px);
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         SEÇÃO FEMININA
+         ========================================= -->
+    <section id="feminino">
+        <header>
+            <div class="categoria-topo">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v10a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V8a2 2 0 0 1 2-2h2V4a2 2 0 0 1 2-2zm0 2a.5.5 0 0 0-.5.5V6h1V4.5A.5.5 0 0 0 12 4zm4 4H8a.5.5 0 0 0-.5.5V18a2.5 2.5 0 0 0 2.5 2.5h4A2.5 2.5 0 0 0 16 18V8.5A.5.5 0 0 0 15.5 8zM12 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/>
+                </svg>
+                <span>𝙿𝙴𝚁𝙵𝚄𝙼𝙰𝚁𝙸𝙰</span>
+            </div>
+            <h1>𝓛𝓘𝓢𝓣𝓐 𝓓𝓔 𝓟𝓔𝓡𝓕𝓤𝓜𝓔𝓢 𝓕𝓔𝓜𝓘𝓝𝓘𝓝𝓞𝓢</h1>
+        </header>
+
+        <main class="container">
+            <!-- Produto 1 -->
+            <article class="card">
+                <div>
+                    <img src="https://checkout.oboticario.pt/cdn/shop/files/7661_BANNER_FLORATTA_GALLERYBOUQUET_ROSE.jpg" alt="Frasco de perfume Essência Floral" class="produto-img">
+                    <h2 class="produto-nome">𝓔𝓼𝓼𝓮̂𝓷𝓬𝓲𝓪 𝓕𝓵𝓸𝓻𝓪𝓵</h2>
+                    <p class="produto-preco">R$ 229,90</p>
+                    <p class="produto-desc">Uma combinação suave e romântica de rosas brancas e jasmim. Perfeito para o dia a dia, trazendo uma sensação de frescor e delicadeza.</p>
+                </div>
+                <button class="btn-comprar">COMPRAR</button>
+            </article>
+
+            <!-- Produto 2 -->
+            <article class="card">
+                <div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROx49qxr-H_wYwt20yBHIpD3i6MSu-BVNN7D24_A3vzsWJUeJ0vyD5M1M&s=10" alt="Frasco de perfume Noite de Gala" class="produto-img">
+                    <h2 class="produto-nome">𝓝𝓸𝓲𝓽𝓮 𝓭𝓮 𝓖𝓪𝓵𝓪</h2>
+                    <p class="produto-preco">R$ 949,90</p>
+                    <p class="produto-desc">Fragrância intensa e marcante, com notas luxuosas de baunilha, âmbar e orquídea negra. Ideal para eventos noturnos e ocasiões especiais.</p>
+                </div>
+                <button class="btn-comprar">COMPRAR</button>
+            </article>
+
+            <!-- Produto 3 -->
+            <article class="card">
+                <div>
+                    <img src="https://goldglow.com.br/cdn/shop/files/69c387c03b3ca6ec7becaa02ada4c02c.webp?v=1784692692&width=1024" alt="Frasco de perfume Brisa de Verão" class="produto-img">
+                    <h2 class="produto-nome">𝓑𝓻𝓲𝓼𝓪 𝓭𝓮 𝓥𝓮𝓻𝓪̃𝓸</h2>
+                    <p class="produto-preco">R$ 325,50</p>
+                    <p class="produto-desc">Um toque cítrico e revigorante de limão siciliano misturado com flor de laranjeira. Traz a energia radiante dos dias ensolarados.</p>
+                </div>
+                <button class="btn-comprar">COMPRAR</button>
+            </article>
+
+            <!-- Produto 4 -->
+            <article class="card">
+                <div>
+                    <img src="https://www.sephora.com.br/dw/image/v2/BFJC_PRD/on/demandware.static/-/Sites-masterCatalog_Sephora/pt_BR/dw574d1072/images/hi-res-BR/_3349668630240_0065200301_14_1000px.jpg?sw=556&sh=680&sm=fit" alt="Frasco de perfume Ouro Rosé" class="produto-img">
+                    <h2 class="produto-nome">𝓞𝓾𝓻𝓸 𝓡𝓸𝓼𝓮́</h2>
+                    <p class="produto-preco">R$ 600,90</p>
+                    <p class="produto-desc">Notas sofisticadas de pimenta rosa, patchouli e lírio-do-vale. Uma essência moderna e sedutora que combina perfeitamente com a lateral dourada.</p>
+                </div>
+                <button class="btn-comprar">COMPRAR</button>
+            </article>
+
+            <!-- Produto 5 -->
+            <article class="card">
+                <div>
+                    <img src="https://lojas2001.agilecdn.com.br/655564-2.png" alt="Frasco de perfume Jardim Secreto" class="produto-img">
+                    <h2 class="produto-nome">𝓙𝓪𝓻𝓭𝓲𝓶 𝓢𝓮𝓬𝓻𝓮𝓽𝓸</h2>
+                    <p class="produto-preco">R$ 189,90</p>
+                    <p class="produto-desc">Mistura exótica de lavanda, bergamota e madeiras nobres. Uma fragrância misteriosa que desperta os sentidos e a imaginação.</p>
+                </div>
+                <button class="btn-comprar">COMPRAR</button>
+            </article>
+
+            <!-- Produto 6 -->
+            <article class="card">
+                <div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWzFVEnE5Jm1QdDeu9N7GYt_z9IzasAT2RmYdnBS874A&s" alt="Frasco de perfume Pétalas de Veludo" class="produto-img">
+                    <h2 class="produto-nome">𝓟𝓮́𝓽𝓪𝓵𝓪𝓼 𝓭𝓮 𝓥𝓮𝓵𝓾𝓭𝓸</h2>
+                    <p class="produto-preco">R$ 415,00</p>
+                    <p class="produto-desc">Uma explosão de frutas vermelhas e peônia, finalizada com um toque de almíscar. Uma essência incrivelmente sofisticada e feminina.</p>
+                </div>
+                <button class="btn-comprar">COMPRAR</button>
+            </article>
+        </main>
+
+        <!-- Seta indicando a seção masculina abaixo -->
+        <a href="#masculino" class="seta-navegacao" title="Ver perfumes masculinos">⬇</a>
+    </section>
+
+    <!-- =========================================
+         SEÇÃO MASCULINA
+         ========================================= -->
+    <section id="masculino">
+        <header>
+            <div class="categoria-topo">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v10a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V8a2 2 0 0 1 2-2h2V4a2 2 0 0 1 2-2zm0 2a.5.5 0 0 0-.5.5V6h1V4.5A.5.5 0 0 0 12 4zm4 4H8a.5.5 0 0 0-.5.5V18a2.5 2.5 0 0 0 2.5 2.5h4A2.5 2.5 0 0 0 16 18V8.5A.5.5 0 0 0 15.5 8zM12 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/>
+                </svg>
+                <span>𝙿𝙴𝚁𝙵𝚄𝙼𝙰𝚁𝙸𝙰</span>
+            </div>
+            <h1>𝓛𝓘𝓢𝓣𝓐 𝓓𝓔 𝓟𝓔𝓡𝓕𝓤𝓜𝓔𝓢 𝓜𝓐𝓢𝓒𝓤𝓛𝓘𝓝𝓞𝓢</h1>
+        </header>
+
+        <main class="container">
+            <!-- Produto Masculino 1 -->
+            <article class="card">
+                <div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6oV12h59HJSzmhZJD4MwvVCxNaxEZW7GtnNYecWtL-VvIejx7p5pSpnoh&s=10" alt="Frasco de perfume Madeira Ambar" class="produto-img">
+                    <h2 class="produto-nome">𝓜𝓪𝓭𝓮𝓲𝓻𝓪 𝓐̂𝓶𝓫𝓪𝓻</h2>
+                    <p class="produto-preco">R$ 259,90</p>
+                    <p class="produto-desc">Uma fragrância robusta e envolvente, trazendo notas amadeiradas do carvalho em harmonia com um toque quente de âmbar.</p>
+                </div>
+                <button class="btn-comprar">COMPRAR</button>
+            </article>
+
+            <!-- Produto Masculino 2 -->
+            <article class="card">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&q=80&w=600" alt="Frasco de perfume Oceano Profundo" class="produto-img">
+                    <h2 class="produto-nome">𝓞𝓬𝓮𝓪𝓷𝓸 𝓟𝓻𝓸𝓯𝓾𝓷𝓭𝓸</h2>
+                    <p class="produto-preco">R$ 310,00</p>
+                    <p class="produto-desc">Fresco e revigorante. As notas aquáticas e cítricas transmitem a imensidão do mar e a energia das ondas, ideal para dias quentes.</p>
+                </div>
+                <button class="btn-comprar">COMPRAR</button>
+            </article>
+
+            <!-- Produto Masculino 3 -->
+            <article class="card">
+                <div>
+                    <img src="https://visionaryfragranceseu.com/cdn/shop/products/PhotoRoom-20220908_152003-184804_530x@2x.jpg?v=1662698349" alt="Frasco de perfume Noite Urbana" class="produto-img">
+                    <h2 class="produto-nome">𝓝𝓸𝓲𝓽𝓮 𝓤𝓻𝓫𝓪𝓷𝓪</h2>
+                    <p class="produto-preco">R$ 480,50</p>
+                    <p class="produto-desc">Um aroma noturno e misterioso, que combina couro, pimenta preta e tabaco. A escolha certa para marcar presença em eventos.</p>
+                </div>
+                <button class="btn-comprar">COMPRAR</button>
+            </article>
+
+            <!-- Produto Masculino 4 -->
+            <article class="card">
+                <div>
+                    <img src="https://acdn-us.mitiendanube.com/stores/001/877/252/products/perfume_feminino_herba-_inspirado_erba_pura_100ml_thera_cosmeticos-ec900489fd2ca86a2f17859579503421-640-0.webp" alt="Frasco de perfume Extremo Cítrico" class="produto-img">
+                    <h2 class="produto-nome">𝓔𝔁𝓽𝓻𝓮𝓶𝓸 𝓒𝓲́𝓽𝓻𝓲𝓬𝓸</h2>
+                    <p class="produto-preco">R$ 195,00</p>
+                    <p class="produto-desc">Uma explosão de frescor com notas de limão siciliano, hortelã e gengibre. Perfeito para o homem dinâmico e esportista.</p>
+                </div>
+                <button class="btn-comprar">COMPRAR</button>
+            </article>
+
+            <!-- Produto Masculino 5 -->
+            <article class="card">
+                <div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoem2tLYN0vZfLsYF5CEntiN-cTaUCt7oEWLVNg-D5RIwmdfnyB39rntc&s=10" alt="Frasco de perfume Vetiver Nobre" class="produto-img">
+                    <h2 class="produto-nome">𝓥𝓮𝓽𝓲𝓿𝓮𝓻 𝓝𝓸𝓫𝓻𝓮</h2>
+                    <p class="produto-preco">R$ 697,90</p>
+                    <p class="produto-desc">Elegância engarrafada. Uma base forte de vetiver com toques sutis de especiarias e lavanda. Clássico e atemporal.</p>
+                </div>
+                <button class="btn-comprar">COMPRAR</button>
+            </article>
+
+            <!-- Produto Masculino 6 -->
+            <article class="card">
+                <div>
+                    <img src="https://down-br.img.susercontent.com/file/br-11134207-820m5-mo5kzj3uio048d" alt="Frasco de perfume Código Oculto" class="produto-img">
+                    <h2 class="produto-nome">𝓒𝓸́𝓭𝓲𝓰𝓸 𝓞𝓬𝓾𝓵𝓽𝓸</h2>
+                    <p class="produto-preco">R$ 864,00</p>
+                    <p class="produto-desc">Misterioso e sedutor, combina notas de fava tonka, cardamomo e cedro. Deixa um rastro inesquecível por onde passa.</p>
+                </div>
+                <button class="btn-comprar">COMPRAR</button>
+            </article>
+        </main>
+    </section>
+
+    <!-- SCRIPT DE NOTIFICAÇÃO DO CARRINHO -->
+    <script>
+        const botoes = document.querySelectorAll('.btn-comprar');
+
+        botoes.forEach(botao => {
+            botao.addEventListener('click', function() {
+                const card = this.closest('.card');
+                const nomePerfume = card.querySelector('.produto-nome').innerText;
+                
+                alert(`${nomePerfume} adicionado no carrinho! 🌷 \n\nMuito obrigado pela preferência! ❣️`);
+            });
+        });
+    </script>
+</body>
+</html>
